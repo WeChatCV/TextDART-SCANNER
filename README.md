@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2610.20794"><img src="https://img.shields.io/badge/arXiv-2610.20794-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://sujiehu.github.io/textdart-scanner/"><img src="https://img.shields.io/badge/Project-Page-425aa0?logo=googlechrome&logoColor=white" alt="Project Page"></a>
+  <a href="https://github.com/WeChatCV/TextDART-SCANNER"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github&logoColor=white" alt="GitHub repository"></a>
   <a href="https://huggingface.co/SujieHu/TextDART-8B-Qwen3VL"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-TextDART--8B-ffc107" alt="TextDART model"></a>
   <a href="https://huggingface.co/datasets/SujieHu/TextDART-123K"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-TextDART--123K-ffc107" alt="TextDART-123K"></a>
   <a href="https://huggingface.co/datasets/SujieHu/PolyText-Bench"><img src="https://img.shields.io/badge/%F0%9F%93%8A%20Bench-PolyText--Bench-425aa0" alt="PolyText-Bench"></a>
@@ -21,8 +22,9 @@ This is the official implementation of the paper:
 > <sup>†</sup>Project lead &nbsp; <sup>\*</sup>Corresponding author
 
 ## 🔥 News
-- **[2026/10/27]** Code, the TextDART-8B checkpoint, the TextDART-123K dataset and PolyText-Bench have been released. 🚀
-- **[2026/10/14]** Paper released on arXiv. 🎉
+- **[2026/12/02]** We released [TextDART evaluation results](#textdart-quantitative-results) for OCR models and open-weight and closed-source vision-language models. We also released the [evaluation code](https://github.com/WeChatCV/TextDART-SCANNER/tree/main/TextDART/eval_textdart_test_1k) for these models.
+- **[2026/10/27]** Code, the [TextDART-8B checkpoint](https://huggingface.co/SujieHu/TextDART-8B-Qwen3VL), the [TextDART-123K dataset](https://huggingface.co/datasets/SujieHu/TextDART-123K) and [PolyText-Bench](https://huggingface.co/datasets/SujieHu/PolyText-Bench) have been released. 🚀
+- **[2026/10/14]** [Paper](https://arxiv.org/abs/2610.20794) released on arXiv. 🎉
 
 
 <p align="center">
@@ -34,13 +36,19 @@ Detailed interactive demo is on the [project page](https://sujiehu.github.io/tex
 ## 📕 Table of Contents
 
 - [Overview](#overview)
-- [Recognition Results](#recognition-results)
-- [Qualitative Results](#qualitative-results)
-- [Quantitative Results](#quantitative-results)
+- [Recognition Results for TextDART](#recognition-results)
+  - [Qualitative Results](#textdart-qualitative-results)
+  - [Quantitative Results](#textdart-quantitative-results)
+- [Generation Results for SCANNER](#generation-results-for-scanner)
+  - [Qualitative Results](#scanner-qualitative-results)
+  - [Quantitative Results](#scanner-quantitative-results)
 - [Repository Layout](#repository-layout)
-- [Part I: Reward Model (TextDART)](#part-i-reward-model-textdart)
-- [Part II: Generative-Model RL (SCANNER)](#part-ii-generative-model-rl-scanner)
+- [Training](#training)
+  - [Part I: Reward Model (TextDART)](#part-i-reward-model-textdart)
+  - [Part II: Generative-Model RL (SCANNER)](#part-ii-generative-model-rl-scanner)
 - [Evaluation](#evaluation)
+  - [TextDART evaluation](#textdart-evaluation)
+  - [SCANNER evaluation](#scanner-evaluation)
 - [Acknowledgements](#acknowledgements)
 - [Citation](#citation)
 
@@ -66,7 +74,11 @@ Reinforcement learning has improved visual text generation, but generated images
 
 <a id="recognition-results"></a>
 
-# 🔎 Recognition Results
+# 🔎 Recognition Results for TextDART
+
+<a id="textdart-qualitative-results"></a>
+
+## Qualitative Results
 
 PP-OCRv5, TextPecker and TextDART on five challenging scenes. TextDART localizes every text region and marks malformed glyphs with `<#>`/`<###>`/`<#####>`. Interactive overlays are on the [project page](https://sujiehu.github.io/textdart-scanner/#recognition).
 
@@ -74,9 +86,63 @@ PP-OCRv5, TextPecker and TextDART on five challenging scenes. TextDART localizes
   <img src="assets/3-TextDART-visual.jpg" alt="TextDART recognition results" width="90%">
 </p>
 
-<a id="qualitative-results"></a>
+<a id="textdart-quantitative-results"></a>
 
-# 🖼 Qualitative Results
+## Quantitative Results
+
+Eight recognizers were evaluated on the released [TextDART-123K](https://huggingface.co/datasets/SujieHu/TextDART-123K) test split. CTR measures readable text recognition. TSAP measures structural anomaly perception, and TRL measures text region localization. Bold marks the best displayed score per language and metric. “—” indicates that the method does not provide localization predictions.
+
+<details open>
+<summary><b>English</b></summary>
+
+<table>
+  <thead>
+    <tr><th rowspan="2">Method</th><th colspan="3">CTR</th><th colspan="3">TSAP</th><th colspan="3">TRL @ IoU 0.50</th><th colspan="3">TRL @ IoU 0.75</th></tr>
+    <tr><th>P ↑</th><th>R ↑</th><th>NED ↓</th><th>P ↑</th><th>R ↑</th><th>F1 ↑</th><th>P ↑</th><th>R ↑</th><th>F1 ↑</th><th>P ↑</th><th>R ↑</th><th>F1 ↑</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>PP-OCRv5</td><td>0.6404</td><td>0.8321</td><td>0.0928</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0.9192</td><td>0.9146</td><td>0.9169</td><td>0.6843</td><td>0.6809</td><td>0.6826</td></tr>
+    <tr><td>MonkeyOCR</td><td>0.5384</td><td>0.8949</td><td>0.0567</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0.7469</td><td>0.6005</td><td>0.6657</td><td>0.4281</td><td>0.3442</td><td>0.3816</td></tr>
+    <tr><td>GOT-OCR-2.0</td><td>0.3572</td><td>0.6697</td><td>0.1888</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>TextPecker</td><td>0.8891</td><td>0.9303</td><td>0.0369</td><td>0.7181</td><td>0.4981</td><td>0.5882</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Qwen3-VL-8B</td><td>0.6660</td><td>0.9134</td><td>0.0467</td><td>0.2000</td><td>0.0005</td><td>0.0010</td><td>0.8791</td><td>0.8769</td><td>0.8780</td><td>0.6096</td><td>0.6080</td><td>0.6088</td></tr>
+    <tr><td>GPT-6 Astra</td><td>0.7481</td><td>0.9296</td><td><b>0.0262</b></td><td>0.4807</td><td>0.2443</td><td>0.3239</td><td>0.9271</td><td>0.9271</td><td>0.9271</td><td>0.6759</td><td>0.6759</td><td>0.6759</td></tr>
+    <tr><td>Gemini 4 Argon</td><td>0.8198</td><td>0.9333</td><td>0.0372</td><td>0.7573</td><td>0.3370</td><td>0.4664</td><td>0.8433</td><td>0.8518</td><td>0.8475</td><td>0.6468</td><td>0.6533</td><td>0.6500</td></tr>
+    <tr><td>TextDART</td><td><b>0.9298</b></td><td><b>0.9508</b></td><td>0.0298</td><td><b>0.8689</b></td><td><b>0.7065</b></td><td><b>0.7793</b></td><td><b>0.9724</b></td><td><b>0.9724</b></td><td><b>0.9724</b></td><td><b>0.9196</b></td><td><b>0.9196</b></td><td><b>0.9196</b></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details open>
+<summary><b>Chinese</b></summary>
+
+<table>
+  <thead>
+    <tr><th rowspan="2">Method</th><th colspan="3">CTR</th><th colspan="3">TSAP</th><th colspan="3">TRL @ IoU 0.50</th><th colspan="3">TRL @ IoU 0.75</th></tr>
+    <tr><th>P ↑</th><th>R ↑</th><th>NED ↓</th><th>P ↑</th><th>R ↑</th><th>F1 ↑</th><th>P ↑</th><th>R ↑</th><th>F1 ↑</th><th>P ↑</th><th>R ↑</th><th>F1 ↑</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>PP-OCRv5</td><td>0.7942</td><td>0.9595</td><td>0.0348</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0.9348</td><td>0.9286</td><td>0.9317</td><td>0.6355</td><td>0.6312</td><td>0.6333</td></tr>
+    <tr><td>MonkeyOCR</td><td>0.7871</td><td>0.9510</td><td>0.0438</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0.7734</td><td>0.6179</td><td>0.6870</td><td>0.4699</td><td>0.3754</td><td>0.4174</td></tr>
+    <tr><td>GOT-OCR-2.0</td><td>0.7689</td><td>0.9044</td><td>0.0844</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>TextPecker</td><td>0.9432</td><td>0.9426</td><td>0.0543</td><td>0.8352</td><td>0.6196</td><td>0.7114</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Qwen3-VL-8B</td><td>0.7876</td><td>0.9555</td><td>0.0408</td><td>0.6000</td><td>0.0017</td><td>0.0034</td><td>0.9367</td><td>0.9336</td><td>0.9351</td><td>0.7367</td><td>0.7342</td><td>0.7354</td></tr>
+    <tr><td>GPT-6 Astra</td><td>0.8103</td><td>0.9665</td><td>0.0299</td><td>0.5258</td><td>0.1960</td><td>0.2856</td><td>0.9435</td><td>0.9435</td><td>0.9435</td><td>0.7724</td><td>0.7724</td><td>0.7724</td></tr>
+    <tr><td>Gemini 4 Argon</td><td>0.8611</td><td><b>0.9823</b></td><td><b>0.0147</b></td><td>0.7763</td><td>0.3111</td><td>0.4442</td><td>0.8962</td><td>0.9037</td><td>0.8999</td><td>0.7512</td><td>0.7575</td><td>0.7543</td></tr>
+    <tr><td>TextDART</td><td><b>0.9544</b></td><td>0.9747</td><td>0.0239</td><td><b>0.8996</b></td><td><b>0.7017</b></td><td><b>0.7884</b></td><td><b>0.9967</b></td><td><b>0.9967</b></td><td><b>0.9967</b></td><td><b>0.9618</b></td><td><b>0.9618</b></td><td><b>0.9618</b></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<a id="generation-results-for-scanner"></a>
+
+# Generation Results for SCANNER
+
+<a id="scanner-qualitative-results"></a>
+
+## 🖼 Qualitative Results
 
 The backbone, PP-OCRv5 + Flow-GRPO, TextPecker + Flow-GRPO and TextDART + SCANNER, on Qwen-Image-2512 (top) and FLUX.1-dev (bottom). Circles highlight rendering errors.
 
@@ -84,9 +150,9 @@ The backbone, PP-OCRv5 + Flow-GRPO, TextPecker + Flow-GRPO and TextDART + SCANNE
   <img src="assets/4-SCANNER-visual.jpg" alt="SCANNER generation results" width="90%">
 </p>
 
-<a id="quantitative-results"></a>
+<a id="scanner-quantitative-results"></a>
 
-# 📊 Quantitative Results
+## 📊 Quantitative Results
 
 Visual text generation across five benchmarks: English results for FLUX.1-dev, and English and Chinese results for Qwen-Image-2512. ↑ Higher is better. ↓ Lower is better. Bold is the best within each backbone and language. “—” denotes no reward / no RL, or an unsupported metric.
 
@@ -203,9 +269,13 @@ TextDART_SCANNER/
 
 The two parts are connected by a single interface: the TextDART model from Part I is deployed as an OpenAI-compatible server, and the `textdart` reward in Part II queries it during RL.
 
+<a id="training"></a>
+
+# Training
+
 <a id="part-i-reward-model-textdart"></a>
 
-# 🎯 Part I: Reward Model (TextDART)
+## 🎯 Part I: Reward Model (TextDART)
 
 | Resource | Hugging Face |
 | --- | --- |
@@ -221,7 +291,7 @@ TextDART receives only the image and answers with every text region it finds:
 
 Quads are on a 0-1000 grid normalized to the image size. `<#>`, `<###>` and `<#####>` mark a malformed character, word and text block.
 
-## 1. Environment
+### 1. Environment
 
 Start from the `TextDART_SCANNER` project root. Run the remaining commands in
 Part I from `TextDART/train`.
@@ -235,7 +305,7 @@ bash install_all.sh
 
 <a id="serve-the-released-model"></a>
 
-## 2. Serve the model and run the demo
+### 2. Serve the model and run the demo
 
 ```bash
 # bash deploy_server.sh [MODEL] [PORT] [GPUS]; each listed GPU runs a full replica
@@ -249,7 +319,7 @@ python infer_demo.py --server-url http://127.0.0.1:1925
 
 The demo writes `TextDART/demo_results/results.json` and an annotated `<image>_vis.png` per image.
 
-## 3. Train TextDART
+### 3. Train TextDART
 
 The SFT launcher requires FlashAttention and a CUDA development toolkit with `nvcc`.
 See the [training guide](TextDART/train/README.md) for installation and dataset preparation.
@@ -266,9 +336,9 @@ See [`TextDART/train/README.md`](TextDART/train/README.md) for multi-machine dat
 
 <a id="part-ii-generative-model-rl-scanner"></a>
 
-# 🚀 Part II: Generative-Model RL (SCANNER)
+## 🚀 Part II: Generative-Model RL (SCANNER)
 
-## 1. Installation
+### 1. Installation
 
 Run the following commands from the project root (`TextDART_SCANNER`):
 
@@ -279,11 +349,11 @@ pip install -c constraints-scanner.txt -e ".[deepspeed,wandb]"
 pip check
 ```
 
-## 2. Deploy the reward server
+### 2. Deploy the reward server
 
 The RL configs talk to a TextDART OpenAI-compatible server (start it with `TextDART/train/deploy_server.sh`; see [Part I.2](#serve-the-released-model)). Several servers can be listed; ranks are spread across them. Replace the `<TODO: TEXTDART_SERVER_HOST>` placeholders in the config you plan to run.
 
-## 3. Train
+### 3. Train
 
 | Backbone | Config | 4-node launcher |
 | --- | --- | --- |
@@ -295,6 +365,12 @@ Both configs were tuned on 4 nodes x 8 GPUs.
 <a id="evaluation"></a>
 
 # 📊 Evaluation
+
+## TextDART Evaluation
+
+See [TextDART Evaluation README](https://github.com/WeChatCV/TextDART-SCANNER/tree/main/TextDART/eval_textdart_test_1k#open-weight-ocr) for details.
+
+## SCANNER Evaluation
 
 The evaluation pipeline supports LongText, OneIG-Bench, CVTG-2K, GenTextEval
 and [PolyText-Bench](https://huggingface.co/datasets/SujieHu/PolyText-Bench).
