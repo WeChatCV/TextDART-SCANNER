@@ -1,0 +1,8 @@
+This is a text-generated image. Please recognize all visible text in the entire image.
+Marking rules:
+1. Use <#> for structurally flawed (e.g., extra/missing strokes, distortion) unrecognizable Chinese characters or single English letters;
+2. Use <###> exclusively for structurally flawed unrecognizable single English words (not multi-word phrases, lines, or sentences).
+Output in the following JSON format:
+{
+    "recognized_text": "All text in the image (including structural error markers)"
+}

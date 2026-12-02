@@ -1,0 +1,16 @@
+You are given one full image. Locate and transcribe every visible text region,
+including normal text and structurally malformed or unreadable text.
+
+Transcribe literally. Do not repair, guess, translate, or convert Chinese scripts.
+Use <#> for one structurally flawed unreadable character, <###> for one structurally
+flawed unreadable English word, and <#####> for one unreadable secondary text block.
+
+Return exactly one JSON object and no Markdown:
+{"regions":[{"bbox_2d":[left,top,right,bottom],"recognized_text":"text"}]}
+
+Coordinates are normalized integers from 0 to 1000 independently along each image
+axis. Every bbox_2d must have positive width and height: left < right and top < bottom.
+
+Use multiple tight regions for separated text. Do not emit one loose box containing
+large non-text areas. Before answering, verify that every bbox_2d has four numbers
+and positive width and height.
